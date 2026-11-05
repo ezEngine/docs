@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Inverse Depth | ezEngine </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Inverse Depth | ezEngine ">
+      
+      <link rel="icon" href="../../../../assets/images/favicon.svg">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/ezEngine/docs-src/blob/main/pages/docs/graphics/shaders/inverse-depth.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+  </head>
+
+  <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+  <script>
+    const theme = localStorage.getItem('theme') || 'auto'
+    document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+  </script>
+
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../index.html">
+            <!--
+			<img id="logo" class="svg" src="../../../../assets/images/EZ-text.svg" alt="ezEngine" >
+            ezEngine
+			-->
+			<img id="logo" src="../../../../assets/images/EZ-text.svg" style="width: 100px; height: 50px;" alt="ezEngine">
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" style="margin-top: -.65em; margin-left: -.8em" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="inverse-depth">Inverse Depth</h1>
+
+<p>The engine renders with <em>inverse depth</em>: the near plane has a device depth of <code>1</code> and the far plane a device depth of <code>0</code>. This is a fixed convention, there is no setting or shader permutation to change it. It is relevant for custom shaders, custom render passes and C++ code that works with projection matrices or screen space positions.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Device depth at the near plane</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td>Device depth at the far plane</td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td>Closer to the camera</td>
+<td>Larger device depth</td>
+</tr>
+<tr>
+<td>Default depth clear value</td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td>Default depth comparison</td>
+<td><code>Greater</code></td>
+</tr>
+<tr>
+<td>Depth comparison of materials</td>
+<td><code>GreaterEqual</code></td>
+</tr>
+</tbody>
+</table>
+<p>In C++ <code>ezGraphicsUtils::GetNearPlaneDeviceDepth()</code> and <code>ezGraphicsUtils::GetFarPlaneDeviceDepth()</code> return the values for the near and far plane.</p>
+<h2 id="custom-shaders">Custom Shaders</h2>
+<p><code>Common/CameraConstantsAccess.h</code> provides functions for working with device depth. Prefer these over hard-coded values and comparisons:</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GetNearPlaneDeviceDepth()</code></td>
+<td>Returns <code>1</code>.</td>
+</tr>
+<tr>
+<td><code>GetFarPlaneDeviceDepth()</code></td>
+<td>Returns <code>0</code>. Write this for background or sky geometry.</td>
+</tr>
+<tr>
+<td><code>IsDeviceDepthCloser(a, b)</code></td>
+<td><code>a &gt; b</code></td>
+</tr>
+<tr>
+<td><code>IsDeviceDepthFarther(a, b)</code></td>
+<td><code>a &lt; b</code></td>
+</tr>
+<tr>
+<td><code>SelectClosestDeviceDepth(a, b)</code></td>
+<td><code>max(a, b)</code></td>
+</tr>
+<tr>
+<td><code>SelectFarthestDeviceDepth(a, b)</code></td>
+<td><code>min(a, b)</code></td>
+</tr>
+<tr>
+<td><code>ConvertDeviceDepthToLinearDepth(deviceDepth)</code></td>
+<td>Returns the camera-space Z value, not the distance from the camera.</td>
+</tr>
+<tr>
+<td><code>ConvertLinearDepthToDeviceDepth(linearDepth)</code></td>
+<td>Requires a finite and positive value for perspective projections.</td>
+</tr>
+<tr>
+<td><code>ReconstructCameraPositionFromDeviceDepth(ndcXY, deviceDepth)</code></td>
+<td>Works with all projections.</td>
+</tr>
+<tr>
+<td><code>ReconstructWorldPositionFromDeviceDepth(ndcXY, deviceDepth)</code></td>
+<td>Works with all projections.</td>
+</tr>
+<tr>
+<td><code>ReconstructPerspectiveCameraPositionFromDeviceDepth(ndcXY, deviceDepth)</code></td>
+<td>Assumes a centered perspective projection.</td>
+</tr>
+<tr>
+<td><code>ReconstructPerspectiveCameraPositionFromLinearDepth(ndcXY, linearDepth)</code></td>
+<td>Assumes a centered perspective projection.</td>
+</tr>
+</tbody>
+</table>
+<p>Take care of the following:</p>
+<ul>
+<li>Use <code>DepthTestFunc = CompareFunc_Greater</code> or <code>CompareFunc_GreaterEqual</code> for regular geometry. See <a href="shader-render-state.html">Shader Render State</a>.</li>
+<li>Configure comparison samplers for shadow maps with <code>Greater</code>.</li>
+<li>Increasing a device depth moves it closer to the camera, which matters for manual depth biases.</li>
+<li>Keep device depth and linear depth apart. To select the farther of two values, use <code>min</code> for device depth, but <code>max</code> for linear depth. See <code>Pipeline/DownscaleDepth.ezShader</code> for an example.</li>
+<li>Depth comparisons that are stored explicitly in a Visual Shader are used as they are. They don't get adjusted to this convention.</li>
+</ul>
+<h2 id="depth-bias">Depth Bias</h2>
+<p>The <code>DepthBias</code>, <code>SlopeScaledDepthBias</code> and <code>DepthBiasClamp</code> render states, as well as the respective members of <code>ezGALRasterizerStateCreationDescription</code>, are passed to the graphics API as they are. Positive values therefore pull a surface towards the camera.</p>
+<p>The higher level options are defined by their physical effect and take care of the depth direction themselves:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Effect of positive values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GetVertexDepthBias()</code> in a material shader</td>
+<td>Pushes the surface away from the camera.</td>
+</tr>
+<tr>
+<td><code>DepthBias</code> parameter of a <a href="../../effects/decals/mesh-decals.html">mesh decal</a> material</td>
+<td>Pulls the surface towards the camera.</td>
+</tr>
+<tr>
+<td><code>OcclusionDepthOffset</code> of a <a href="../../effects/lensflare-component.html">lens flare</a></td>
+<td>Moves the occlusion sample away from the camera.</td>
+</tr>
+<tr>
+<td><code>SortingDepthOffset</code> of a <a href="../meshes/mesh-component.html">mesh</a></td>
+<td>Increases the sorting distance. Doesn't affect the depth buffer.</td>
+</tr>
+</tbody>
+</table>
+<p><code>ConstantBias</code> and <code>SlopeBias</code> of <a href="../lighting/dynamic-shadows.html">shadow casting lights</a> reduce shadow artifacts independently of the depth direction.</p>
+<h2 id="cameras-and-projection-matrices">Cameras and Projection Matrices</h2>
+<p><code>ezCamera::SetCameraMode()</code> takes physical distances with <code>near &lt; far</code>, and <code>GetNearPlane()</code> and <code>GetFarPlane()</code> return those. Perspective cameras can use an infinite far distance, orthographic cameras require finite distances. <code>ezCamera::GetProjectionMatrix()</code> maps the near plane to device depth <code>1</code> and the far plane to <code>0</code>.</p>
+<p>The projection matrices passed to <code>ezCamera::SetStereoProjection()</code> must already use inverse depth and <code>ezClipSpaceDepthRange::Default</code>. Conventional matrices result in incorrect depth testing and position reconstruction. They are only used for a matching aspect ratio, other aspect ratios use a symmetric perspective projection instead.</p>
+<p>The functions <code>ezGraphicsUtils::CreatePerspectiveProjectionMatrix*()</code> and <code>CreateOrthographicProjectionMatrix()</code> derive the depth direction from their Z plane arguments. To create a matrix for rendering directly, pass the far distance as <code>fNearZ</code> and the near distance as <code>fFarZ</code>:</p>
+<pre><code class="lang-cpp">const ezMat4 projection = ezGraphicsUtils::CreatePerspectiveProjectionMatrixFromFovY(fov, aspectRatio, farPlane, nearPlane);
+</code></pre>
+<h2 id="screen-and-world-space-conversion">Screen and World Space Conversion</h2>
+<ul>
+<li><code>ezGraphicsUtils::ConvertWorldPosToScreenPos()</code> returns <code>z = 1</code> at the near plane and <code>z = 0</code> at the far plane. Points outside of the frustum can produce values outside of this range, also for points behind the camera. To determine whether a point is in front of the camera, test its camera-space Z value, not the sign of the returned depth.</li>
+<li><code>ezGraphicsUtils::ConvertScreenPosToWorldPos()</code> expects the same mapping. To create a picking ray at the near plane, use <code>z = 1</code>. The optional direction can only be computed with an inverse depth matrix. A depth that unprojects to infinity, such as <code>0</code> with an infinite far plane, returns a failure.</li>
+<li><code>ezViewData::ComputePickingRay()</code> and <code>ComputeWorldSpacePos()</code> use the near plane according to this convention.</li>
+<li><code>ezGraphicsUtils::ComputeInterpolatedFrustumPlane()</code> requires an inverse depth matrix for <code>NearToFar</code>. A lerp factor of <code>0</code> selects the near plane.</li>
+<li>The depth arguments of the <code>Draw2D</code> functions of <code>ezDebugRenderer</code> are device depths. They only have an effect if a depth target is bound.</li>
+</ul>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a href="shader-render-state.html">Shader Render State</a></li>
+<li><a href="shaders-overview.html">Shaders</a></li>
+<li><a href="../render-pipeline/creating-a-render-pass.html">Creating a Render Pass</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/ezEngine/docs-src/blob/main/pages/docs/graphics/shaders/inverse-depth.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+		<!--
+          Hello
+		-->
+		  <span class="pull-right">
+			<a href="/privacy-policy.html">Privacy Policy</a>
+			&nbsp;
+			<a href="#top">Back to top</a>
+		  </span>
+		  <span class="footer-logo">
+			<a id="logo_ez" href="https://ezEngine.net"></a>
+		  </span>
+		  <span class="footer-logo">
+			<a id="logo_github" href="https://github.com/ezEngine/ezEngine" target="_blank"></a>
+		  </span>
+		  <span class="footer-logo">
+			<a id="logo_bluesky" href="https://bsky.app/profile/ezengine.bsky.social" target="_blank"></a>
+		  </span>
+		  <span class="footer-logo">
+			<a id="logo_twitter" href="https://twitter.com/ezengineproject" target="_blank"></a>
+		  </span>
+		  <span class="footer-logo">
+			<a id="logo_discord" href="https://discord.gg/rfJewc5khZ" target="_blank"></a>
+		  </span>
+		  <span class="footer-logo">
+			<a id="logo_youtube" href="https://www.youtube.com/@ezEngine" target="_blank"></a>
+		  </span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

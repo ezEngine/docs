@@ -103,7 +103,7 @@
 <p>Some assets are only ever needed for brief periods of time, for example particle effect textures. As long as no such effect is playing, their textures are not referenced and the <a href="../runtime/resource-management.html">resource manager</a> may decide to unload them. The next time those assets are needed, they will be loaded again either resulting in a stall, or a visual glitch.</p>
 <p>To prevent this, you can create a collection with all the assets that you consider vital, and place a collection component in your scene or prefab. The collection will not only preload those assets, but also hold a reference to each one, preventing them from being unloaded.</p>
 <h2 id="referencing-assets-by-name">Referencing Assets by Name</h2>
-<p>Usually, if you want to load a resource from code, you need to know the <a href="../assets/assets-overview.html#asset-guid">asset GUID</a>. If you loaded that asset through a collection, and the collection gave a <em>name</em> to that asset, you can also load that asset by that name instead. See the code of the <a href="../../samples/asteroids.html">Asteroids sample</a> as an example.</p>
+<p>Usually, if you want to load a resource from code, you need to know the <a href="../assets/assets-overview.html#asset-guid">asset GUID</a>. If you loaded that asset through a collection, and the collection gave a <em>name</em> to that asset, you can also load that asset by that name instead.</p>
 <p>Not only can this be more convenient, it also allows you to switch which asset will be loaded under the given name, by modifying the collection, or even by having multiple collections, and loading one or another.</p>
 <h2 id="see-also">See Also</h2>
 <ul>

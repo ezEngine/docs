@@ -92,6 +92,7 @@
 <p>The <em>sound event asset</em> represents a single FMOD sound event. An event typically represents an actual sound, but may also be something like a reverb effect. Sound events are very versatile, for details refer to the FMOD documentation.</p>
 <p>You don't create sound event assets. Instead, when you transform a <a href="fmod-soundbank-asset.html">sound bank asset</a>, for every event in the FMOD sound bank, one sound event asset appears in the <a href="../../assets/asset-browser.html">asset browser</a>.</p>
 <p>Sound event assets are <em>virtual assets</em>, they don't have a representation on disk. They mainly exist as a UI element, such that you can browse for and select them in the <a href="fmod-event-component.html">sound event component</a>.</p>
+<p>Opening a sound event asset opens the window of its <a href="fmod-soundbank-asset.html">sound bank asset</a> with that event selected, where you can <a href="fmod-soundbank-asset.html#previewing-events">preview</a> it.</p>
 <p>You can also instantiate sound events by dragging a sound event asset from the asset browser into a scene. This will automatically create a <a href="../../runtime/world/game-objects.html">game object</a> and attach an <a href="fmod-event-component.html">FMOD event component</a>.</p>
 <h2 id="see-also">See Also</h2>
 <ul>

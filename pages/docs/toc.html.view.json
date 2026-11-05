@@ -752,6 +752,15 @@
               "leaf": true
             },
             {
+              "name": "Inverse Depth",
+              "href": "graphics/shaders/inverse-depth.html",
+              "topicHref": "graphics/shaders/inverse-depth.html",
+              "tocHref": null,
+              "level": 4,
+              "items": [],
+              "leaf": true
+            },
+            {
               "name": "Shader Permutation Variables",
               "href": "graphics/shaders/shader-permutation-variables.html",
               "topicHref": "graphics/shaders/shader-permutation-variables.html",
@@ -1577,6 +1586,15 @@
               "name": "Particle Attractor Component",
               "href": "effects/particle-effects/particle-attractor-component.html",
               "topicHref": "effects/particle-effects/particle-attractor-component.html",
+              "tocHref": null,
+              "level": 4,
+              "items": [],
+              "leaf": true
+            },
+            {
+              "name": "Particle Area Components",
+              "href": "effects/particle-effects/particle-area-components.html",
+              "topicHref": "effects/particle-effects/particle-area-components.html",
               "tocHref": null,
               "level": 4,
               "items": [],

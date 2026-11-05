@@ -93,6 +93,9 @@
 <p>A sound asset may be set to be <em>positional</em>, which means that its location influences how audible it is, or it may be non-positional, in which case the sound is always audible in exactly the same way. Non-positional sounds are typically used for UI sounds or in games that do not need it. For instance, the <a href="../../../samples/pacman.html">PacMan sample</a> uses only non-positional sounds, since everything is always on-screen anyway.</p>
 <p>Sound assets are used by <a href="ma-sound-component.html">MiniAudio sound components</a>, which instantiate and play the sounds in the world.</p>
 <p>You can instantiate sounds by dragging a sound asset from the asset browser into a scene. This will automatically create a <a href="../../runtime/world/game-objects.html">game object</a> and attach a <a href="ma-sound-component.html">sound component</a>.</p>
+<h2 id="preview">Preview</h2>
+<p>The asset window plays the sound directly in the editor. The list shows the length, sample rate and channel count of each file, or that a file can't be read.</p>
+<p>The preview applies the random selection of the file, as well as <code>Loop</code> and the random volume and pitch, the same way the game does. It always plays non-positional, so properties such as <code>SoundSize</code> have no effect here. The <code>Group</code> isn't applied either.</p>
 <h2 id="asset-properties">Asset Properties</h2>
 <ul>
 <li><p><code>Files</code>: A list of sound files. Every time a sound gets played, a random sound file is chosen. Every sound asset has to have at least one such input file.</p>

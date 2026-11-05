@@ -89,13 +89,52 @@
         <article data-uid="">
 <h1 id="asteroids-sample">Asteroids Sample</h1>
 
-<p>The <strong>Asteroids Sample</strong> is a small game that shows how to use various components and messages to create simple game logic.</p>
+<p>This sample is a small implementation of the classic <em>Asteroids</em> game. It demonstrates how to implement game rules with <a href="../docs/runtime/world/components.html">custom components</a> in a <a href="../docs/custom-code/cpp/cpp-project-generation.html">C++ plugin</a>, and how to drive a UI from a blackboard.</p>
 <p><img src="media/asteroids1.jpg" alt="Asteroids"></p>
-<h2 id="prerequisites">Prerequisites</h2>
-<p><strong>Note:</strong> The project is only available when the solution is built with <strong>EZ_BUILD_SAMPLES</strong> activated.</p>
-<p>The game itself is a stand-alone <a href="../docs/runtime/application/application.html">application</a>, but the assets that it uses need to be transformed by ezEditor. Open the editor project in <em>Data/Samples/Asteroids</em> with ezEditor, then open the <a href="../docs/assets/asset-browser.html">asset browser</a> and click the <em>Transform All</em> button (white box with red arrow). Afterwards you can run the Asteroids application.</p>
+<h2 id="how-to-run-the-game">How to Run the Game</h2>
+<p>To run this sample, you have to first compile the code for it. Select <em>Project &gt; C++ Project &gt; Compile Plugin</em>. Make sure the compilation step succeeded. If it fails, select <em>Project &gt; C++ Project &gt; Setup C++ Plugin...</em> and make sure the solution can be generated successfully.</p>
+<p>Afterwards open <em>Scenes/Main.ezScene</em> and <a href="../docs/editor/run-scene.html">run the scene</a>.</p>
+<h2 id="controls">Controls</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Keyboard</th>
+<th>Controller</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Turn</td>
+<td><code>A</code> / <code>D</code> or arrow keys</td>
+<td>Left stick</td>
+</tr>
+<tr>
+<td>Thrust</td>
+<td><code>W</code> or arrow up</td>
+<td>Right trigger</td>
+</tr>
+<tr>
+<td>Fire / Start / Respawn</td>
+<td><code>Space</code></td>
+<td><code>A</code> button</td>
+</tr>
+</tbody>
+</table>
+<p>After losing a life, the ship only returns to the center of the screen when you press the fire button, so you can wait until it is safe.</p>
+<p>Destroyed asteroids sometimes leave behind a power-up. The sphere gives a shield that absorbs one hit, and the ring makes the ship fire three projectiles at once for a short while.</p>
+<h2 id="project">Project</h2>
+<p>The editor project belonging to this sample can be found under <em>Data/Samples/Asteroids</em>.</p>
+<p>The models are taken from <a href="https://quaternius.com">Quaternius</a>. The sounds and the star background were generated procedurally.</p>
 <h2 id="code">Code</h2>
-<p>The code is a slightly more complex demonstration of how to write <a href="../docs/runtime/world/components.html">custom components</a> and let them interact to create game logic.</p>
+<p>All game code is in the <code>AsteroidsPlugin</code>:</p>
+<ul>
+<li><code>AsteroidsGameComponent</code> implements the rules: waves, collision detection, score and lives. The scene contains one instance of it, which references the prefabs it spawns and the sounds that belong to the game as a whole. It also shows how to spawn prefabs from code.</li>
+<li><code>ShipComponent</code>, <code>AsteroidComponent</code>, <code>ProjectileComponent</code> and <code>PickupComponent</code> move their objects and hold the respective state. What belongs to one kind of object, such as its explosion or sounds, is selected on its prefab. The ship also reads the <a href="../docs/input/input-config.html">input actions</a>, which are configured in <em>RuntimeConfigs/InputConfig.ddl</em>.</li>
+<li><code>AsteroidsGameState</code> only selects the scene to load.</li>
+</ul>
+<p>The objects move in the XY plane and are treated as circles, so the sample does not use a physics engine.</p>
+<p>The HUD does not require any UI code. <code>AsteroidsGameComponent</code> writes values such as the score and the current game phase into a <a href="../docs/misc/local-blackboard-component.html">local blackboard component</a>. An <a href="../docs/ui/rmlui-canvas2d-component.html">RML UI canvas component</a> on the same object has <em>Autobind Blackboards</em> enabled, and <em>UI/Hud.rml</em> references the blackboard entries through data binding. All texts are in the RML file, which also decides what to show in which phase.</p>
 <h2 id="see-also">See Also</h2>
 <ul>
 <li><a href="samples-overview.html">Samples</a></li>

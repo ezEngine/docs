@@ -3576,6 +3576,16 @@
     },
     {
       "type": "Resource",
+      "source_relative_path": "pages/docs/effects/particle-effects/media/mesh-initializer.mp4",
+      "output": {
+        "resource": {
+          "relative_path": "pages/docs/effects/particle-effects/media/mesh-initializer.mp4"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
       "source_relative_path": "pages/docs/effects/particle-effects/media/mesh-renderer.webm",
       "output": {
         "resource": {
@@ -3726,6 +3736,16 @@
     },
     {
       "type": "Resource",
+      "source_relative_path": "pages/docs/effects/particle-effects/media/spawn-area.jpg",
+      "output": {
+        "resource": {
+          "relative_path": "pages/docs/effects/particle-effects/media/spawn-area.jpg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
       "source_relative_path": "pages/docs/effects/particle-effects/media/sphere-position-init.webm",
       "output": {
         "resource": {
@@ -3780,6 +3800,16 @@
       "output": {
         "resource": {
           "relative_path": "pages/docs/effects/particle-effects/media/velocity.webm"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "pages/docs/effects/particle-effects/particle-area-components.md",
+      "output": {
+        ".html": {
+          "relative_path": "pages/docs/effects/particle-effects/particle-area-components.html"
         }
       },
       "version": ""
@@ -4800,6 +4830,16 @@
       "output": {
         ".html": {
           "relative_path": "pages/docs/graphics/render-to-texture/render-to-texture.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "pages/docs/graphics/shaders/inverse-depth.md",
+      "output": {
+        ".html": {
+          "relative_path": "pages/docs/graphics/shaders/inverse-depth.html"
         }
       },
       "version": ""

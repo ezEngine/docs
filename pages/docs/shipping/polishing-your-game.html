@@ -123,10 +123,10 @@
 <p>Two things make the world visibly appear piece by piece after the loading screen:</p>
 <p><strong>Shaders are compiled at runtime.</strong> The first time a shader permutation is used, it is compiled and written to <code>Output/ShaderCache</code> next to the exported package. Since the export doesn't include a shader cache, this happens on the machine of every player, during the first launch. As a workaround, run the exported game yourself, play through the parts that you want to be smooth, and then ship the resulting <code>Output/ShaderCache</code> folder with your package.</p>
 <p><strong>Assets are loaded on demand.</strong> To load the assets of a scene up front, create an <a href="../performance/asset-collections.html">asset collection</a> with the same name as the scene. It is then used as the preload collection for that scene and all its assets are loaded while the loading screen is displayed.</p>
-<h2 id="export-options">Export Options</h2>
-<p>The <a href="project-export.html">project export dialog</a> has options that matter for a final package:</p>
+<h2 id="export-contents">Export Contents</h2>
+<p>These things about the <a href="project-export.html">project export</a> matter for a final package:</p>
 <ul>
-<li><strong>Create Launch Scripts</strong> writes the <code>.bat</code> files for starting the game. For a package that is distributed to players, these are usually not wanted, since the executable can be started directly.</li>
+<li>The export always writes <code>.bat</code> files for starting the game. For a package that is distributed to players, these are usually not wanted, since the executable can be started directly. To delete them automatically, use a <a href="project-export.html#post-export-script">post-export script</a>.</li>
 <li>The <code>ProjectBinaries.ezExportFilter</code> and <code>ProjectData.ezExportFilter</code> files in your project folder control which files end up in the package. Besides the core engine DLLs, the DLLs of all selected engine plugins are exported, whether the game actually uses them or not, so this is the place to remove the ones that you don't need.</li>
 </ul>
 <h2 id="see-also">See Also</h2>

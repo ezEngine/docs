@@ -148,10 +148,10 @@ CullMode = CullMode_Front  // Don't render front faces
 <p>Maximum depth bias value. Clamps the computed depth bias to prevent excessive offset.</p>
 </li>
 <li><p>float <strong>SlopeScaledDepthBias</strong> = 0.0</p>
-<p>Depth bias that scales with the polygon's slope. Useful for shadow mapping to reduce shadow acne on angled surfaces.</p>
+<p>Depth bias that scales with the polygon's slope. Useful for shadow mapping to reduce shadow acne on angled surfaces. Positive values pull fragments towards the camera, see <a href="inverse-depth.html">Inverse Depth</a>.</p>
 </li>
 <li><p>int <strong>DepthBias</strong> = 0</p>
-<p>Constant depth bias added to each fragment's depth value. Used together with <code>SlopeScaledDepthBias</code> for techniques like shadow mapping.</p>
+<p>Constant depth bias added to each fragment's depth value. Used together with <code>SlopeScaledDepthBias</code> for techniques like shadow mapping. Positive values pull fragments towards the camera, see <a href="inverse-depth.html">Inverse Depth</a>.</p>
 </li>
 </ul>
 <h3 id="depth-stencil-state">Depth-Stencil State</h3>
@@ -163,15 +163,15 @@ CullMode = CullMode_Front  // Don't render front faces
 <li><p>bool <strong>DepthWrite</strong> = true</p>
 <p>When <code>true</code>, fragments that pass the depth test write their depth value to the depth buffer. Typically disabled for transparent objects rendered after opaque geometry.</p>
 </li>
-<li><p>enum <strong>DepthTestFunc</strong> = CompareFunc_Less</p>
-<p>Comparison function used for depth testing. The fragment passes if this comparison succeeds.</p>
+<li><p>enum <strong>DepthTestFunc</strong> = CompareFunc_Greater</p>
+<p>Comparison function used for depth testing. The fragment passes if this comparison succeeds. The engine uses <a href="inverse-depth.html">inverse depth</a>, so larger values are closer to the camera. Material shaders that include <code>MaterialState.h</code> use <code>CompareFunc_GreaterEqual</code>.</p>
 <pre><code class="lang-cpp">DepthTestFunc = CompareFunc_Never         // Never pass (no fragments rendered)
-DepthTestFunc = CompareFunc_Less          // Pass if closer than depth buffer (default)
+DepthTestFunc = CompareFunc_Less          // Pass if farther than depth buffer
 DepthTestFunc = CompareFunc_Equal         // Pass if equal to depth buffer
-DepthTestFunc = CompareFunc_LessEqual     // Pass if closer or equal
-DepthTestFunc = CompareFunc_Greater       // Pass if farther than depth buffer
+DepthTestFunc = CompareFunc_LessEqual     // Pass if farther or equal
+DepthTestFunc = CompareFunc_Greater       // Pass if closer than depth buffer (default)
 DepthTestFunc = CompareFunc_NotEqual      // Pass if not equal
-DepthTestFunc = CompareFunc_GreaterEqual  // Pass if farther or equal
+DepthTestFunc = CompareFunc_GreaterEqual  // Pass if closer or equal
 DepthTestFunc = CompareFunc_Always        // Always pass (ignores depth buffer)
 </code></pre>
 </li>

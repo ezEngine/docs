@@ -98,15 +98,43 @@
 <p>Select an output folder and click <strong>Export Project</strong>.</p>
 <p>The options are:</p>
 <ul>
-<li><strong>Compile C++ Plugin</strong> builds the project's <a href="../custom-code/cpp/cpp-overview.html">C++ code</a> before exporting. Disabled for projects that have no C++ plugin.</li>
-<li><strong>Transform all Assets</strong> makes sure that the <a href="../assets/assets-overview.html">asset</a> outputs are up-to-date, since only those are exported, not the source assets.</li>
-<li><strong>Create Launch Scripts</strong> writes <code>.bat</code> files for launching the exported project (see below).</li>
-<li><strong>Open Output Folder</strong> opens the output folder in the file browser, once the export finished.</li>
+<li><strong>Compile C++ Plugin</strong> builds the project's <a href="../custom-code/cpp/cpp-overview.html">C++ code</a> before exporting.</li>
+<li><strong>Transform all Assets</strong> makes sure that the <a href="../assets/assets-overview.html">asset</a> outputs are up-to-date.</li>
+<li><strong>Run Post-Export Script</strong> runs the project's <a href="#post-export-script">post-export script</a>, if available.</li>
 </ul>
-<p>The state of these options is kept until the editor is closed.</p>
+<p>In case there were any issues, they are written to the log widget.</p>
 <h3 id="launch-scripts">Launch Scripts</h3>
 <p>If the project has its own game executable, which the <a href="../custom-code/cpp/cpp-project-generation.html">C++ project generation</a> sets up, a single <code>.bat</code> file for launching that executable is created. The executable is also added to the exported binaries automatically, and <a href="../tools/player.html">ezPlayer</a> is not exported in this case.</p>
 <p>Otherwise the export generates one <code>.bat</code> file for every scene in your project. These scripts launch the respective scene with <a href="../tools/player.html">ezPlayer</a>.</p>
+<h2 id="post-export-script">Post-Export Script</h2>
+<p>To run custom logic on the exported files, for example to remove the launch scripts or to create an archive, add a script named <code>PostExport</code> to the <code>Editor</code> folder of your project. Files in that folder aren't exported, so the script doesn't end up in your package.</p>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Supported scripts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td><code>PostExport.py</code>, <code>PostExport.ps1</code></td>
+</tr>
+<tr>
+<td>Other</td>
+<td><code>PostExport.py</code>, <code>PostExport.ps1</code>, <code>PostExport.sh</code></td>
+</tr>
+</tbody>
+</table>
+<p>You should really only have one export script for all platforms, so a single Python or PowerShell script is recommended to handle all platforms.</p>
+<p>The script runs after all files were exported, with the output folder as its working directory. It receives these environment variables:</p>
+<ul>
+<li><code>EZ_EXPORT_DIR</code> is the output folder.</li>
+<li><code>EZ_PROJECT_DIR</code> is the project folder.</li>
+<li><code>EZ_ASSET_PROFILE</code> is the name of the exported asset profile.</li>
+</ul>
+<p>The export waits for the script and it can't be canceled. Everything the script prints is added to the export log, once it has finished, with anything written to <code>stderr</code> counting as a warning. If the script returns a non-zero exit code, the export counts as failed, but the exported files stay in the output folder.</p>
+<p>For an example, see <code>Editor/PostExport.py</code> in the <a href="../../samples/crazyball.html">Crazy Ball sample</a>. It keeps only the launch script for the main scene and renames it to <em>Play Crazy Ball.bat</em>.</p>
 <h2 id="configuring-project-export">Configuring Project Export</h2>
 <p>When you export your project for the first time, these files are added to your project directory:</p>
 <ol>
@@ -139,7 +167,6 @@ The second file is used to determine which <em>data files</em> should get includ
 <ul>
 <li>Which DLLs are exported is not determined by analyzing what the game actually uses. The core engine DLLs listed in <code>CommonBinaries.ezExportFilter</code> are always included, plus the DLLs of the <a href="../projects/plugin-selection.html">engine plugins</a> that are selected for the project, along with the dependencies their plugin bundles declare. Edit your <code>ProjectBinaries.ezExportFilter</code> to add or remove files.</li>
 <li>The exported package contains no <a href="polishing-your-game.html">shader cache</a>, so shaders are compiled on the machine of every player, during the first launch.</li>
-<li>You currently can't automatically execute custom logic (C++ code, or a script) to finalize the package.</li>
 </ul>
 <h2 id="see-also">See Also</h2>
 <ul>

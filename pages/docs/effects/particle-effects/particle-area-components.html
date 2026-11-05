@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Particle Area Components | ezEngine </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Particle Area Components | ezEngine ">
+      
+      <link rel="icon" href="../../../../assets/images/favicon.svg">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/ezEngine/docs-src/blob/main/pages/docs/effects/particle-effects/particle-area-components.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+  </head>
+
+  <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+  <script>
+    const theme = localStorage.getItem('theme') || 'auto'
+    document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+  </script>
+
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../index.html">
+            <!--
+			<img id="logo" class="svg" src="../../../../assets/images/EZ-text.svg" alt="ezEngine" >
+            ezEngine
+			-->
+			<img id="logo" src="../../../../assets/images/EZ-text.svg" style="width: 100px; height: 50px;" alt="ezEngine">
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" style="margin-top: -.65em; margin-left: -.8em" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="particle-area-components">Particle Area Components</h1>
+
+<p><em>Particle area components</em> define where particles spawn, from within the scene instead of within the effect. They are used for things like fog banks, dust in a room or embers above a fire pit, where the size and shape of the spawn area depends on the level, but the effect should be authored only once.</p>
+<p><img src="media/spawn-area.jpg" alt="Spawn Area"></p>
+<p>There are three types, matching the box, sphere and cylinder position initializers:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Used by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Particle Box Area</em></td>
+<td><a href="particle-initializers.html#box-position-initializer">Box Position Initializer</a></td>
+</tr>
+<tr>
+<td><em>Particle Sphere Area</em></td>
+<td><a href="particle-initializers.html#sphere-position-initializer">Sphere Position Initializer</a></td>
+</tr>
+<tr>
+<td><em>Particle Cylinder Area</em></td>
+<td><a href="particle-initializers.html#cylinder-position-initializer">Cylinder Position Initializer</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="enabling-areas">Enabling Areas</h2>
+<p>A box, sphere or cylinder position initializer only uses areas if its <code>UseSpawnArea</code> property is enabled, which it isn't by default. All other initializers ignore areas, so an effect that merely is a child of an object with an area keeps the shape it was authored with.</p>
+<p>Don't enable <code>UseSpawnArea</code> for effects that are spawned by other effects. Those share the owner object of their parent effect, so they would spawn in the whole area, instead of at the parent particle.</p>
+<h2 id="how-areas-are-found">How Areas Are Found</h2>
+<p>A position initializer looks for an area of its own type on the object that the <a href="particle-effect-component.html">particle effect component</a> is attached to, and if none is found there, it traverses upwards in the object hierarchy until it finds one.</p>
+<p>A box position initializer only uses box areas, and so on. Areas of other types are ignored. So if an effect uses for example both a box and a sphere position initializer, you can put a box area and a sphere area on the same object, and each initializer uses its matching area.</p>
+<p>Without an area of the matching type (for example in the particle effect editor), an initializer uses the shape that it defines itself.</p>
+<h2 id="what-the-area-replaces">What the Area Replaces</h2>
+<p>The area replaces the <em>position</em> and the <em>size</em> of the initializer's shape. The particles spawn at the position and with the rotation and scale of the area's object, not the position of the effect.</p>
+<p>The initializer's <code>PositionOffset</code> still applies, in the space of the effect. It is not affected by the rotation and scale of the area, so that an effect can keep several layers apart by the same distance in any area.</p>
+<p>The initializer still decides <em>how</em> the shape is used:</p>
+<ul>
+<li>A box position initializer with a size of <code>0</code> along an axis stays flat along that axis. For example an initializer with a size of <code>(1, 1, 0)</code> spawns particles in a rectangle, also when the box area has a height.</li>
+<li>A cylinder position initializer with a height of <code>0</code> spawns particles in a disc (or on a ring), ignoring the height of the area.</li>
+<li><code>OnSurface</code> and <code>SetVelocity</code> work the same as without an area.</li>
+</ul>
+<p>The scale parameters of the initializer (e.g. <code>ScaleXParam</code>) still apply, on top of the size of the area.</p>
+<h2 id="particle-density">Particle Density</h2>
+<p>The initializer's own shape defines the <em>particle density</em>. When an area is used, the number of particles that the emitters spawn is scaled by how much larger the area is than the initializer's shape. For example, if an effect spawns 100 particles in a <code>1x1x0</code> box position initializer, a box area of <code>10x5</code> spawns 5000 particles. For spheres and cylinders, the volume or, with <code>OnSurface</code>, the surface area is compared.</p>
+<h2 id="component-properties">Component Properties</h2>
+<p><strong>SpawnScale:</strong> An additional factor for the number of particles that spawn in this area. Use it to make one area more or less dense than the effect is authored for.</p>
+<p><strong>Size (Box Area):</strong> The full size of the box, centered at the object.</p>
+<p><strong>Radius (Sphere Area):</strong> The radius of the sphere.</p>
+<p><strong>Radius, Height (Cylinder Area):</strong> The size of the cylinder. The cylinder is aligned with the object's Z axis and centered at the object.</p>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a href="particle-initializers.html">Particle Initializers</a></li>
+<li><a href="particle-effect-component.html">Particle Effect Component</a></li>
+<li><a href="particle-effects-overview.html">Particle Effects</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/ezEngine/docs-src/blob/main/pages/docs/effects/particle-effects/particle-area-components.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+		<!--
+          Hello
+		-->
+		  <span class="pull-right">
+			<a href="/privacy-policy.html">Privacy Policy</a>
+			&nbsp;
+			<a href="#top">Back to top</a>
+		  </span>
+		  <span class="footer-logo">
+			<a id="logo_ez" href="https://ezEngine.net"></a>
+		  </span>
+		  <span class="footer-logo">
+			<a id="logo_github" href="https://github.com/ezEngine/ezEngine" target="_blank"></a>
+		  </span>
+		  <span class="footer-logo">
+			<a id="logo_bluesky" href="https://bsky.app/profile/ezengine.bsky.social" target="_blank"></a>
+		  </span>
+		  <span class="footer-logo">
+			<a id="logo_twitter" href="https://twitter.com/ezengineproject" target="_blank"></a>
+		  </span>
+		  <span class="footer-logo">
+			<a id="logo_discord" href="https://discord.gg/rfJewc5khZ" target="_blank"></a>
+		  </span>
+		  <span class="footer-logo">
+			<a id="logo_youtube" href="https://www.youtube.com/@ezEngine" target="_blank"></a>
+		  </span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

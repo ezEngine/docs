@@ -90,6 +90,7 @@
 <h1 id="particle-initializers">Particle Initializers</h1>
 
 <p>This page lists and describes all <em>particle initializers</em>.</p>
+<p>The box, sphere and cylinder position initializers can take their shape from a <a href="particle-area-components.html">particle area component</a> in the scene, instead of from their own properties. To do so, enable their <code>UseSpawnArea</code> property.</p>
 <h2 id="box-position-initializer">Box Position Initializer</h2>
 <p>Initializes a particle's position to a random point within a box shape.</p>
 <p><strong>PositionOffset, Size:</strong> These values define the size and position of the box, relative to the origin of the particle system. With a position offset of <code>(0, 0, 0)</code>, the box will be centered around the system's origin.</p>
@@ -105,6 +106,20 @@
 <p>Optional names of <a href="particle-effects-overview.html#effect-parameters">effect parameters</a>. This allows to scale the volume in which particles spawn.</p>
 <p><strong>Note:</strong> Scaling the volume will change particle density. See the <a href="#box-position-initializer">box position initializer</a> for details.</p>
 <p><video src="media/cylinder-position-init.webm" width="500" height="500" autoplay loop></video></p>
+<h2 id="mesh-position-initializer">Mesh Position Initializer</h2>
+<p>Initializes a particle's position to a random point on the surface of a mesh, for effects such as a burning or disintegrating body. Spawn positions are distributed uniformly over the surface, independent of how densely the mesh is tessellated.</p>
+<p><video src="media/mesh-initializer.mp4" autoplay loop></video></p>
+<p>A particle system with this initializer doesn't emit any particles until the mesh is loaded.</p>
+<p><strong>UseOwnerMesh:</strong> If enabled, the initializer uses the closest mesh on the object that the <a href="particle-effect-component.html">particle effect component</a> is attached to, or on its parents.</p>
+<p><strong>Mesh:</strong> The mesh to use if there is no owner mesh. This is also the mesh that the particle effect editor shows in its preview, at the location of the effect.</p>
+<p><strong>SetVelocity, Speed:</strong> If enabled, the initializer will additionally set the particle's starting velocity. The velocity follows the mesh normal at the spawn position.</p>
+<p><strong>ReferenceArea:</strong> If larger than zero, the spawn counts of the emitters apply to a mesh with this surface area in square meters. They are scaled by the actual surface area of the mesh, including its scale, so that larger meshes get proportionally more particles. The area is determined once, when the mesh is available, later changes of the mesh or its scale are ignored.</p>
+<h3 id="animated-meshes">Animated Meshes</h3>
+<p>If the owner mesh is skinned, particles spawn on the animated surface:</p>
+<ul>
+<li>While the effect isn't visible, particles spawn on the last known pose, unless the effect itself pauses or stops anyway.</li>
+<li>A mesh that has no pose at all uses its rest pose. This is also the case for skinned meshes set through the <em>Mesh</em> property.</li>
+</ul>
 <h2 id="sphere-position-initializer">Sphere Position Initializer</h2>
 <p>Initializes a particle's position to a random point within a sphere shape.</p>
 <p><strong>PositionOffset, Radius:</strong> These values define the size and position of the sphere, relative to the origin of the particle system. With a position offset of <code>(0, 0, 0)</code>, the sphere will be centered around the system's origin.</p>
@@ -138,6 +153,7 @@
 <p><video src="media/velocity-cone-init.webm" width="500" height="500" autoplay loop></video></p>
 <h2 id="see-also">See Also</h2>
 <ul>
+<li><a href="particle-area-components.html">Particle Area Components</a></li>
 <li><a href="particle-effects-overview.html">Particle Effects</a></li>
 <li><a href="particle-behaviors.html">Particle Behaviors</a></li>
 <li><a href="particle-renderers.html">Particle Renderers</a></li>
