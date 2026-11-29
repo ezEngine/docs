@@ -89,7 +89,7 @@
         <article data-uid="">
 <h1 id="texture-cube-asset">Texture Cube Asset</h1>
 
-<p>A <em>Texture Cube</em> asset is a cubemap: six square images that form the faces of a cube. Cubemaps are sampled with a direction instead of texture coordinates. They are mostly used for <a href="../../effects/sky.html#skybox-component">sky boxes</a>, but materials can also reference them through <code>TextureCube</code> parameters (see <a href="../shaders/shader-material-sections.html#materialparameter">MATERIALPARAMETER</a>).</p>
+<p>A <em>Texture Cube</em> asset is a cubemap: six square images that form the faces of a cube. Cubemaps are sampled with a direction instead of texture coordinates. They are mostly used for <a href="../../effects/sky/skybox-component.html">sky boxes</a>, but materials can also reference them through <code>TextureCube</code> parameters (see <a href="../shaders/shader-material-sections.html#materialparameter">MATERIALPARAMETER</a>).</p>
 <!-- TODO: screenshot of a cubemap asset -->
 <h2 id="importing">Importing</h2>
 <p><code>.dds</code>, <code>.hdr</code> and <code>.exr</code> files can be <a href="../../assets/import-assets.html">imported</a> as cubemaps. <code>.hdr</code> and <code>.exr</code> files are imported as <em>HDR Skybox</em>, which sets <em>Usage</em> to <em>HDR</em>. <code>.dds</code> files are imported as <em>Skybox</em>, which sets <em>Usage</em> to <em>Color</em>. If the file name contains <code>cubemap</code> or <code>skybox</code>, the cubemap import is preferred over the other texture imports.</p>
@@ -113,7 +113,7 @@
 <h2 id="see-also">See Also</h2>
 <ul>
 <li><a href="textures-overview.html">Textures</a></li>
-<li><a href="../../effects/sky.html">Sky</a></li>
+<li><a href="../../effects/sky/sky.html">Sky</a></li>
 <li><a href="../../tools/texconv.html">TexConv</a></li>
 </ul>
 

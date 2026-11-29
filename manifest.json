@@ -3956,10 +3956,40 @@
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "pages/docs/effects/sky.md",
+      "source_relative_path": "pages/docs/effects/sky/atmospheric-scattering-component.md",
       "output": {
         ".html": {
-          "relative_path": "pages/docs/effects/sky.html"
+          "relative_path": "pages/docs/effects/sky/atmospheric-scattering-component.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "pages/docs/effects/sky/media/atmosphere.jpg",
+      "output": {
+        "resource": {
+          "relative_path": "pages/docs/effects/sky/media/atmosphere.jpg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "pages/docs/effects/sky/sky.md",
+      "output": {
+        ".html": {
+          "relative_path": "pages/docs/effects/sky/sky.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "pages/docs/effects/sky/skybox-component.md",
+      "output": {
+        ".html": {
+          "relative_path": "pages/docs/effects/sky/skybox-component.html"
         }
       },
       "version": ""

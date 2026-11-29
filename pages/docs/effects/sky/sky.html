@@ -6,16 +6,16 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Sky | ezEngine ">
       
-      <link rel="icon" href="../../../assets/images/favicon.svg">
-      <link rel="stylesheet" href="../../../public/docfx.min.css">
-      <link rel="stylesheet" href="../../../public/main.css">
-      <meta name="docfx:navrel" content="../../../toc.html">
-      <meta name="docfx:tocrel" content="../toc.html">
+      <link rel="icon" href="../../../../assets/images/favicon.svg">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
       
-      <meta name="docfx:rel" content="../../../">
+      <meta name="docfx:rel" content="../../../../">
       
       
-      <meta name="docfx:docurl" content="https://github.com/ezEngine/docs-src/blob/main/pages/docs/effects/sky.md/#L1">
+      <meta name="docfx:docurl" content="https://github.com/ezEngine/docs-src/blob/main/pages/docs/effects/sky/sky.md/#L1">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -30,7 +30,7 @@
       <meta name="loc:downloadPdf" content="Download PDF">
   </head>
 
-  <script type="module" src="./../../../public/docfx.min.js"></script>
+  <script type="module" src="./../../../../public/docfx.min.js"></script>
 
   <script>
     const theme = localStorage.getItem('theme') || 'auto'
@@ -42,12 +42,12 @@
     <header class="bg-body border-bottom">
       <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
         <div class="container-xxl flex-nowrap">
-          <a class="navbar-brand" href="../../../index.html">
+          <a class="navbar-brand" href="../../../../index.html">
             <!--
-			<img id="logo" class="svg" src="../../../assets/images/EZ-text.svg" alt="ezEngine" >
+			<img id="logo" class="svg" src="../../../../assets/images/EZ-text.svg" alt="ezEngine" >
             ezEngine
 			-->
-			<img id="logo" src="../../../assets/images/EZ-text.svg" style="width: 100px; height: 50px;" alt="ezEngine">
+			<img id="logo" src="../../../../assets/images/EZ-text.svg" style="width: 100px; height: 50px;" alt="ezEngine">
           </a>
           <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
             <i class="bi bi-three-dots"></i>
@@ -89,32 +89,26 @@
         <article data-uid="">
 <h1 id="sky">Sky</h1>
 
-<p>By default the background of a rendered scene is black. To change this, you need to create a game object in the scene and attach a sky component.</p>
-<h2 id="video-how-to-set-up-a-skybox">Video: How to set up a Skybox</h2>
-<p><a href="https://www.youtube.com/watch?v=i545O9gm1cw"><img src="https://img.youtube.com/vi/i545O9gm1cw/0.jpg" alt="video"></a></p>
-<h2 id="skybox-component">SkyBox component</h2>
-<p>The <em>SkyBox component</em> implements a simply sky, which displays a cubemap texture as a static background. The position and scale of the game object has no effect on the sky, it will always appear behind all other geometry. The rotation, however, can be used to orient the sky as desired.</p>
+<p>By default the background of a rendered scene is black. To change this, create a game object in the scene and attach one of the sky components:</p>
 <ul>
-<li><p><strong>CubeMap</strong>: The cubemap <a href="../graphics/textures/textures-overview.html">texture asset</a> to use.</p>
+<li><p><a href="skybox-component.html">Skybox Component</a>: Displays a cubemap texture as a static background. Use this for a fixed sky, for example one that was rendered or photographed in advance.</p>
 </li>
-<li><p><strong>ExposureBias</strong>: This specifies how bright the sky will appear. A higher value results in a brighter sky.</p>
-</li>
-<li><p><strong>InverseTonemap</strong>: Switches the tonemapping mode. For HDR skyboxes this should stay off. For skyboxes that do not have high-dynamic range values, enabling this mode will improve brightness and contrast of the colors.</p>
-</li>
-<li><p><strong>UseFog, VirtualDistance</strong>: If enabled, <a href="fog.html">fog</a> will be applied to the sky. In that case <em>VirtualDistance</em> is being used to compute how foggy the sky should appear.</p>
+<li><p><a href="atmospheric-scattering-component.html">Atmospheric Scattering Component</a>: Computes the sky procedurally from a physical model of a planet's atmosphere. The sky follows the sun direction, so it can be used for sunrises, sunsets and day-night cycles. It can also set the color of a <a href="../../graphics/lighting/directional-light-component.html">directional light</a> to match the sun.</p>
 </li>
 </ul>
+<p>Both components can apply <a href="../fog.html">fog</a> to the sky.</p>
+<p>To light the scene with the colors of the sky, add a <a href="../../graphics/lighting/sky-light-component.html">skylight component</a> and give the sky object the <code>SkyLight</code> <a href="../../projects/tags.html">tag</a>.</p>
 <h2 id="see-also">See Also</h2>
 <ul>
-<li><a href="fog.html">Fog</a></li>
-<li><a href="../graphics/textures/textures-overview.html">Textures</a></li>
-<li><a href="../graphics/lighting/lighting-overview.html">Lighting</a></li>
+<li><a href="../fog.html">Fog</a></li>
+<li><a href="../../graphics/textures/textures-overview.html">Textures</a></li>
+<li><a href="../../graphics/lighting/lighting-overview.html">Lighting</a></li>
 </ul>
 
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/ezEngine/docs-src/blob/main/pages/docs/effects/sky.md/#L1" class="edit-link">Edit this page</a>
+          <a href="https://github.com/ezEngine/docs-src/blob/main/pages/docs/effects/sky/sky.md/#L1" class="edit-link">Edit this page</a>
         </div>
 
         <div class="next-article d-print-none border-top" id="nextArticle"></div>

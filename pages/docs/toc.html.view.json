@@ -1374,6 +1374,41 @@
           "leaf": true
         },
         {
+          "name": "Sky",
+          "items": [
+            {
+              "name": "Sky",
+              "href": "effects/sky/sky.html",
+              "topicHref": "effects/sky/sky.html",
+              "tocHref": null,
+              "level": 4,
+              "items": [],
+              "leaf": true
+            },
+            {
+              "name": "Skybox Component",
+              "href": "effects/sky/skybox-component.html",
+              "topicHref": "effects/sky/skybox-component.html",
+              "tocHref": null,
+              "level": 4,
+              "items": [],
+              "leaf": true
+            },
+            {
+              "name": "Atmospheric Scattering Component",
+              "href": "effects/sky/atmospheric-scattering-component.html",
+              "topicHref": "effects/sky/atmospheric-scattering-component.html",
+              "tocHref": null,
+              "level": 4,
+              "items": [],
+              "leaf": true
+            }
+          ],
+          "topicHref": null,
+          "tocHref": null,
+          "level": 3
+        },
+        {
           "name": "Wind",
           "items": [
             {
@@ -1753,15 +1788,6 @@
           "topicHref": null,
           "tocHref": null,
           "level": 3
-        },
-        {
-          "name": "Sky",
-          "href": "effects/sky.html",
-          "topicHref": "effects/sky.html",
-          "tocHref": null,
-          "level": 3,
-          "items": [],
-          "leaf": true
         }
       ],
       "topicHref": null,

@@ -96,7 +96,7 @@
 <li>A global fallback reflection probe is generated. This is used for reflections if no local <a href="reflection-probe-components.html">reflection probe components</a> are present.</li>
 </ol>
 <p><img src="media/skylight.jpg" alt="Skylight"></p>
-<p>The image above shows some objects lit only with the skylight component. Here the scene uses a <a href="../../effects/sky.html">skybox</a> with blue sky, which is why the objects appear with a slightly blue tint.</p>
+<p>The image above shows some objects lit only with the skylight component. Here the scene uses a <a href="../../effects/sky/skybox-component.html">skybox</a> with blue sky, which is why the objects appear with a slightly blue tint.</p>
 <h2 id="skylight-vs-ambient-light-component">Skylight vs. Ambient Light Component</h2>
 <p>The <a href="ambient-light-component.html">ambient light component</a> uses a fixed color for lighting objects. Although you could animate those colors over time, for instance using a <a href="../../animation/property-animation/property-animation-overview.html">property animation (TODO)</a>, it is not possible to be directional. Using the skylight component you can have a bit of directional lighting.</p>
 <p>In the image below the objects on the left are lit with an ambient light component. Note that the lighting is very flat. The objects on the right are lit with a skylight component. To demonstrate how it illuminates objects directionally, the skybox is set to have red, green and blue faces.</p>
@@ -111,7 +111,7 @@
 <p><img src="media/skylight-debug.jpg" alt="Skylight Debug Vis"></p>
 <blockquote>
 <p><strong>Important:</strong></p>
-<p>When you insert the skylight into the scene, it will override existing ambient lighting, and your scene may turn black. That's because no object in the scene is yet contributing to the skylight. You need to add the proper tag on your <a href="../../effects/sky.html">sky</a> to get the desired illumination.</p>
+<p>When you insert the skylight into the scene, it will override existing ambient lighting, and your scene may turn black. That's because no object in the scene is yet contributing to the skylight. You need to add the proper tag on your <a href="../../effects/sky/sky.html">sky</a> to get the desired illumination.</p>
 </blockquote>
 <h2 id="component-properties">Component Properties</h2>
 <ul>
@@ -120,7 +120,7 @@
 <li><code>Intensity</code>: This allows you to adjust the intensity of the applied ambient light.</li>
 <li><code>SpecularIntensity</code>: Controls the brightness of specular reflections from the skylight. Use this to reduce overly bright reflections from the environment. Note that in most cases, proper <a href="reflection-probe-components.html">reflection probe</a> placement is the preferred approach to control reflections, but this property provides a quick way to adjust skylight reflection brightness when needed.</li>
 <li><code>Saturation</code>: With a saturation of 1, the color of the sky is applied exactly as it is to the scene. Often this would result in too colorful lighting, for example a strong blue hue. By reducing saturation, the light will become more monochrome. In the image at the top, saturation was set to 0.4 to reduce the blue tint from the sky.</li>
-<li><code>IncludeTags</code>, <code>ExcludeTags</code>: These <a href="../../projects/tags.html">tags</a> define which objects in the scene are used to compute the skylight. Make sure that the object that renders your <a href="../../effects/sky.html">sky</a> has this include tag set. This is the same mechanism as used in the <a href="../camera-component.html">camera component</a>.</li>
+<li><code>IncludeTags</code>, <code>ExcludeTags</code>: These <a href="../../projects/tags.html">tags</a> define which objects in the scene are used to compute the skylight. Make sure that the object that renders your <a href="../../effects/sky/sky.html">sky</a> has this include tag set. This is the same mechanism as used in the <a href="../camera-component.html">camera component</a>.</li>
 <li><code>NearPlane</code>, <code>FarPlane</code>: Camera settings used when the lighting is captured from the scene. If <code>NearPlane</code> is set to <code>Auto</code>, a value is computed automatically from the <code>FarPlane</code>.</li>
 <li><code>ShowDebugInfo</code>: If enabled, a sphere with a preview of the sky image is rendered at the position of the skylight object. Use this to check whether all desired objects contribute to the skylight. Above the sphere will be a stack of other spheres that showcase the reflection with increased roughness.</li>
 </ul>
