@@ -150,6 +150,7 @@ The most common scenario is to convert a single input file <code>A.xxx</code> in
 <ul>
 <li><code>-type 2D</code> : The output will be a regular 2D image.</li>
 <li><code>-type Cubemap</code> : The output will be a cubemap image. Only supported for DDS output files. When this is specified, one can assemble the cubemap from 6 regular 2D input images.</li>
+<li><code>-type Volume</code> : The output will be a 3D (volume) image. Only supported for DDS and <code>.ezBinTexture3D</code> output files. The input is either a genuine volume image (a 3D DDS file or an Adobe CUBE <code>.cube</code> LUT), which is used at its original resolution, or a 2D image with the slices placed side by side horizontally.</li>
 </ul>
 <h3 id="image-compression">Image Compression</h3>
 <ul>
@@ -248,7 +249,7 @@ The most common scenario is to convert a single input file <code>A.xxx</code> in
 </code></pre>
 <h2 id="see-also">See Also</h2>
 <ul>
-<li><a href="../graphics/textures-overview.html">Textures</a></li>
+<li><a href="../graphics/textures/textures-overview.html">Textures</a></li>
 </ul>
 
 </article>

@@ -4625,6 +4625,16 @@
       "version": ""
     },
     {
+      "type": "Resource",
+      "source_relative_path": "pages/docs/graphics/media/texture3d.jpg",
+      "output": {
+        "resource": {
+          "relative_path": "pages/docs/graphics/media/texture3d.jpg"
+        }
+      },
+      "version": ""
+    },
+    {
       "type": "Conceptual",
       "source_relative_path": "pages/docs/graphics/meshes/custom-mesh-component.md",
       "output": {
@@ -4826,6 +4836,16 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "pages/docs/graphics/render-to-texture/render-target-asset.md",
+      "output": {
+        ".html": {
+          "relative_path": "pages/docs/graphics/render-to-texture/render-target-asset.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "pages/docs/graphics/render-to-texture/render-to-texture.md",
       "output": {
         ".html": {
@@ -4946,20 +4966,50 @@
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "pages/docs/graphics/substance-textures.md",
+      "source_relative_path": "pages/docs/graphics/textures/substance-textures.md",
       "output": {
         ".html": {
-          "relative_path": "pages/docs/graphics/substance-textures.html"
+          "relative_path": "pages/docs/graphics/textures/substance-textures.html"
         }
       },
       "version": ""
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "pages/docs/graphics/textures-overview.md",
+      "source_relative_path": "pages/docs/graphics/textures/texture-2d-asset.md",
       "output": {
         ".html": {
-          "relative_path": "pages/docs/graphics/textures-overview.html"
+          "relative_path": "pages/docs/graphics/textures/texture-2d-asset.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "pages/docs/graphics/textures/texture-3d-asset.md",
+      "output": {
+        ".html": {
+          "relative_path": "pages/docs/graphics/textures/texture-3d-asset.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "pages/docs/graphics/textures/texture-cube-asset.md",
+      "output": {
+        ".html": {
+          "relative_path": "pages/docs/graphics/textures/texture-cube-asset.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "pages/docs/graphics/textures/textures-overview.md",
+      "output": {
+        ".html": {
+          "relative_path": "pages/docs/graphics/textures/textures-overview.html"
         }
       },
       "version": ""

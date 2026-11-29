@@ -165,6 +165,11 @@
 <p><strong>Material:</strong> The material to use on the mesh. If specified, this material overrides the materials defined on the mesh asset. If left empty, the mesh's own materials are used.</p>
 <p><strong>Scale:</strong> A scale factor to adjust the size of the mesh independently of the particle size. This allows you to fine-tune the visual size of the mesh without having to modify the particle size parameter.</p>
 <p><strong>Tint Color Param:</strong> An optional <a href="particle-effects-overview.html#effect-parameters">effect parameter</a> name. If set, the parameter is used to tint the color of the meshes.</p>
+<p><strong>Orientation:</strong> How each mesh is oriented.</p>
+<ul>
+<li><strong>Random:</strong> The mesh keeps the orientation it has in the mesh asset. A rotation speed or rotation offset, for example from a <a href="particle-initializers.html#rotation-speed-initializer">rotation speed initializer</a>, rotates it around a random axis per particle.</li>
+<li><strong>EmitterDir:</strong> The Z axis of the mesh points into the Z direction that the effect has when the particle spawns, and the particle keeps this orientation. A rotation speed or rotation offset rotates the mesh around this axis. Use this, for example, for rings that a projectile leaves behind on its path: model the ring around the Z axis and let the effect's Z axis point into the flight direction. How the mesh is turned around this axis is not defined, thus author such meshes to be symmetric around the Z axis.</li>
+</ul>
 <p><video src="media/mesh-renderer.webm" width="500" height="500" autoplay loop></video></p>
 <h2 id="light-renderer">Light Renderer</h2>
 <p>The light renderer treats each particle as a light source and thus illuminates the scene around it. Usually one would add this renderer as a second renderer to a particle system, such that one can easily reuse the behavior and color of for example billboards. Since light sources have a very high performance overhead, and adding as many lights into a scene as billboards would often be way too much, this renderer may visualize only a fraction of all particles in the system.</p>

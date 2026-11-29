@@ -109,6 +109,7 @@
 <p><strong>DistanceThreshold:</strong> The distance that the effect has to be moved for the emitter to spawn another set of particles.</p>
 <p><strong>MinSpawnCount, SpawnCountRange:</strong> See the <a href="#burst-emitter">burst emitter</a>.</p>
 <p><strong>SpawnCountScaleParam:</strong> See the <a href="#burst-emitter">burst emitter</a>.</p>
+<p><strong>MaxParticles:</strong> How many particles of this system can be alive at the same time. How many particles the emitter spawns per second depends on how fast the effect moves, which the engine cannot know in advance. When this is 0, the engine estimates the count, which can be too low for fast effects. Then the system is full and new particles are not spawned until old ones die. For a fast effect, set this to the spawn count per second at full speed times the particle lifetime.</p>
 <p><video src="media/distance-emitter.webm" width="500" height="500" autoplay loop></video></p>
 <h2 id="onevent-emitter">OnEvent Emitter</h2>
 <p>This emitter type spawns new particles whenever a specific <a href="particle-effects-overview.html#events-and-event-reactions">event</a> happens. It does <em>not</em> create the new particles at the position of the event. If that is desired, use an <a href="particle-effects-overview.html#event-reactions">event reaction</a> instead.</p>

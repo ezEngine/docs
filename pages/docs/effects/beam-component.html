@@ -91,20 +91,26 @@
 
 <p>The <em>beam component</em> renders a thick line (a &quot;beam&quot;) starting at the position of the beam component's owner <a href="../runtime/world/game-objects.html">game object</a> and ending at the position of a selected <em>target object</em>. If the object at either end moves, the beam moves with it. The beam component can be used to implement laser beams, for example from trip mines.</p>
 <p><img src="media/beam.jpg" alt="Beam Component"></p>
-<p>The beam component is purely a graphical effect, it has no game play functionality. It also has no logic to decide how long the beam shall be. To adjust the length of the beam, the target object has to be positioned at the desired distance. The <a href="../gameplay/raycast-placement-component.html">raycast placement component</a> works well in conjunction with the beam component, as it uses a raycast to decide where to move a referenced object to. You can attach both components to the same object and let them reference the same (dummy) target object, to get a beam that always stretches towards the closest obstacle.</p>
+<p>The beam component is purely a graphical effect, it has no game play functionality. It also has no logic to decide how long the beam shall be, other than the optional <code>MaxLength</code>. To adjust the length of the beam, the target object has to be positioned at the desired distance. The <a href="../gameplay/raycast-placement-component.html">raycast placement component</a> works well in conjunction with the beam component, as it uses a raycast to decide where to move a referenced object to. You can attach both components to the same object and let them reference the same (dummy) target object, to get a beam that always stretches towards the closest obstacle.</p>
 <h2 id="component-properties">Component Properties</h2>
 <ul>
 <li><p><code>TargetObject</code>: The beam geometry starts at the beam component position and goes towards the position of the <a href="../concepts/object-references.html">referenced object</a>. If the target object moves, the beam follows.</p>
 </li>
 <li><p><code>Material</code>: The material to use to render the beam geometry with.</p>
 </li>
-<li><p><code>Color</code>: The tint color for the material.</p>
+<li><p><code>Color</code>: The tint color for the material. The shader gets it as the instance color.</p>
 </li>
-<li><p><code>Width</code>: The thickness of the beam geometry.</p>
+<li><p><code>CustomData</code>: Four values that the shader gets as the instance custom data. The beam component does not use them itself. Use them, for example, to give a material the beam length (see below).</p>
 </li>
-<li><p><code>UVUnitsPerWorldUnit</code>: How to stretch the material across the geometry.</p>
+<li><p><code>Width</code>: The thickness of the beam geometry. The scale of the owner object also applies.</p>
+</li>
+<li><p><code>MaxLength</code>: If larger than zero, the beam is at most this long. It starts at the owner and points toward the target object or, if no target object is set, along the X axis. In the latter case, a negative value is also possible. You can then also set <code>MaxLength</code> from code, to control the length dynamically.</p>
 </li>
 </ul>
+<h2 id="geometry-and-texture-coordinates">Geometry and Texture Coordinates</h2>
+<p>All beam components share one small mesh: a cross of two double-sided quads, one unit long and one unit wide. At render time, the mesh is rotated toward the target and stretched to the beam length and width.</p>
+<p>The texture coordinates are normalized: U goes from 0 at the owner to 1 at the target end, and V goes from 0 to 1 across the beam. This makes it easy to fade the beam along its length, for example with an alpha gradient that goes from 1 at U = 0 to 0 at U = 1.</p>
+<p>A texture that repeats along the beam needs to know the beam length. The beam component does not give it to the shader. If you need this, set <code>CustomData</code> from code.</p>
 <h2 id="see-also">See Also</h2>
 <ul>
 <li><a href="../gameplay/raycast-placement-component.html">Raycast Placement Component</a></li>

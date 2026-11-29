@@ -105,7 +105,7 @@
 <h2 id="practical-uses">Practical Uses</h2>
 <p>In practice nearly all photos and textures that represent visual images are stored in Gamma space (except HDR images).</p>
 <p>However, artificial textures like <em>normal maps</em>, <em>roughness textures</em> and pretty much all other textures that store calculated data, treat the pixel values as linear values.</p>
-<p>The GPU is capable of automatically converting sRGB values to linear space, as long as it knows that a texture holds such data. That's the reason why <a href="../graphics/textures-overview.html">textures</a> have a <em>usage</em> parameter, where you need to select wether the texture contains <em>real colors</em> (e.g. a photo) or just <em>data</em> (e.g. roughness). This way, the GPU can take care of the conversion, and the shader code can then work with all values in linear space.</p>
+<p>The GPU is capable of automatically converting sRGB values to linear space, as long as it knows that a texture holds such data. That's the reason why <a href="../graphics/textures/texture-2d-asset.html#asset-properties">textures</a> have a <em>usage</em> parameter, where you need to select wether the texture contains <em>real colors</em> (e.g. a photo) or just <em>data</em> (e.g. roughness). This way, the GPU can take care of the conversion, and the shader code can then work with all values in linear space.</p>
 <h2 id="color-classes-in-ezengine">Color Classes in ezEngine</h2>
 <p>ezEngine provides several color classes to help you work correctly with different color spaces:</p>
 <ul>

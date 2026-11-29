@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Render Target Asset | ezEngine </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Render Target Asset | ezEngine ">
+      
+      <link rel="icon" href="../../../../assets/images/favicon.svg">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/ezEngine/docs-src/blob/main/pages/docs/graphics/render-to-texture/render-target-asset.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+  </head>
+
+  <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+  <script>
+    const theme = localStorage.getItem('theme') || 'auto'
+    document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+  </script>
+
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../index.html">
+            <!--
+			<img id="logo" class="svg" src="../../../../assets/images/EZ-text.svg" alt="ezEngine" >
+            ezEngine
+			-->
+			<img id="logo" src="../../../../assets/images/EZ-text.svg" style="width: 100px; height: 50px;" alt="ezEngine">
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" style="margin-top: -.65em; margin-left: -.8em" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="render-target-asset">Render Target Asset</h1>
+
+<p>A <em>Render Target</em> asset is a 2D texture that has no source image. Instead, it is filled by rendering into it at runtime, for example by a <a href="../camera-component.html#render-to-texture">camera</a> that renders the scene from a certain viewpoint. Render targets can be used everywhere a 2D texture can be used, so materials can reference them and display their content, for instance on a monitor that shows the view of a security camera.</p>
+<h2 id="rendering-into-a-render-target">Rendering Into a Render Target</h2>
+<ol>
+<li>Create a render target asset and choose its format and resolution.</li>
+<li>Add a <a href="../camera-component.html">camera component</a> to the scene, set its <code>UsageHint</code> to <code>Render to Texture</code> and select the render target asset as its <code>RenderTarget</code>. The camera also needs a <code>CameraRenderPipeline</code>. <code>RenderTargetOffset</code> and <code>RenderTargetSize</code> allow you to render only to a part of the texture.</li>
+<li>Reference the render target asset in a <a href="../../materials/materials-overview.html">material</a>, and use that material on the object that should display the image.</li>
+<li>Add a <em>Render Target Activator</em> component to the object that displays the image and select the same render target asset.</li>
+</ol>
+<p>The camera only renders into the render target while it is <em>activated</em>. Rendering a view costs as much as rendering any other view, so the engine skips it, unless something requests it. The <em>Render Target Activator</em> component does this: whenever it is visible in the main view (or in an editor view), it activates all cameras that render into its render target for that frame. That means the render target is only updated while the object displaying it is on screen. Visibility is determined with a small bounding sphere at the position of the owner object, so place the component close to the center of the surface that displays the image. Visibility in other views, such as shadow views, doesn't activate the render target.</p>
+<h2 id="asset-properties">Asset Properties</h2>
+<p><strong>Format:</strong> The format of the texture:</p>
+<ul>
+<li><em>RGBA8 sRGB</em>, <em>RGBA8</em>: 8 bit per channel, either for colors (sRGB) or for linear data.</li>
+<li><em>RGB10</em>: An HDR format with 11 bit for red and green and 10 bit for blue, without alpha.</li>
+<li><em>RGBA16</em>: An HDR format with 16 bit float per channel.</li>
+<li><em>R8</em>, <em>R16</em>, <em>R32</em>, <em>RG8</em>, <em>RG16</em>, <em>RG32</em>: Single and dual channel formats. 8 bit formats store normalized values, 16 and 32 bit formats store floats.</li>
+</ul>
+<p><strong>Resolution:</strong> The dimensions of the texture. The fixed resolutions range from 64x64 to 2048x2048. If set to <code>CVar RT Resolution 1</code> or <code>CVar RT Resolution 2</code>, the resolution is read from the <a href="../../debugging/cvars.html">CVar</a> <code>Rendering.Offscreen.TargetResolution1</code> (default <code>256</code>) or <code>Rendering.Offscreen.TargetResolution2</code> (default <code>512</code>). This can be used to adjust the resolution through quality settings. The CVar is read when the render target is loaded, changing it later doesn't affect render targets that are already loaded.</p>
+<p><strong>CVarResScale:</strong> If the resolution is read from a CVar, the value is multiplied with this factor, for instance to create a <em>half resolution</em> render target. The result is rounded up to a multiple of 8 and clamped to the range 8 to 4096.</p>
+<p><strong>Filtering</strong>, <strong>AddressMode:</strong> Behave as for <a href="../textures/texture-2d-asset.html#asset-properties">2D textures</a>.</p>
+<p>Render targets are always square.</p>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a href="../textures/textures-overview.html">Textures</a></li>
+<li><a href="../camera-component.html#render-to-texture">Camera Component</a></li>
+<li><a href="render-to-texture.html">Render to Texture (TODO)</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/ezEngine/docs-src/blob/main/pages/docs/graphics/render-to-texture/render-target-asset.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+		<!--
+          Hello
+		-->
+		  <span class="pull-right">
+			<a href="/privacy-policy.html">Privacy Policy</a>
+			&nbsp;
+			<a href="#top">Back to top</a>
+		  </span>
+		  <span class="footer-logo">
+			<a id="logo_ez" href="https://ezEngine.net"></a>
+		  </span>
+		  <span class="footer-logo">
+			<a id="logo_github" href="https://github.com/ezEngine/ezEngine" target="_blank"></a>
+		  </span>
+		  <span class="footer-logo">
+			<a id="logo_bluesky" href="https://bsky.app/profile/ezengine.bsky.social" target="_blank"></a>
+		  </span>
+		  <span class="footer-logo">
+			<a id="logo_twitter" href="https://twitter.com/ezengineproject" target="_blank"></a>
+		  </span>
+		  <span class="footer-logo">
+			<a id="logo_discord" href="https://discord.gg/rfJewc5khZ" target="_blank"></a>
+		  </span>
+		  <span class="footer-logo">
+			<a id="logo_youtube" href="https://www.youtube.com/@ezEngine" target="_blank"></a>
+		  </span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

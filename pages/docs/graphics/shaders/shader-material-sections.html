@@ -138,7 +138,7 @@ float4 main(VS_OUT a) : SV_Target
 </li>
 <li><p><strong>Material constants</strong>: These must match the name used in <code>MATERIALCONSTANTS</code> exactly. The type changes from the macro name to the HLSL name, e.g. <code>FLOAT1(MaskThreshold);</code> becomes <code>float MaskThreshold @Default(0.25);</code>.</p>
 </li>
-<li><p><strong>Textures</strong>: Both <code>Texture2D</code> and <code>TextureCube</code> are supported, using the same syntax as HLSL texture declarations.</p>
+<li><p><strong>Textures</strong>: <code>Texture2D</code>, <code>TextureCube</code> and <code>Texture3D</code> are supported, using the same syntax as HLSL texture declarations.</p>
 </li>
 </ul>
 <p>Parameters support the following attributes:</p>
