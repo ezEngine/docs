@@ -5076,6 +5076,16 @@
     },
     {
       "type": "Resource",
+      "source_relative_path": "pages/docs/materials/media/pom.jpg",
+      "output": {
+        "resource": {
+          "relative_path": "pages/docs/materials/media/pom.jpg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
       "source_relative_path": "pages/docs/materials/media/surface-editor.png",
       "output": {
         "resource": {

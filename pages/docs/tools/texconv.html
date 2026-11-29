@@ -177,6 +177,12 @@ The most common scenario is to convert a single input file <code>A.xxx</code> in
 </li>
 <li><p><code>-usage NormalMap_Inverted</code> : The output is a tangent-space normal map with Y pointing in the opposite direction than the input.</p>
 </li>
+<li><p><code>-usage BumpMap</code> : The input is a greyscale height map, which is converted to a normal map.</p>
+</li>
+<li><p><code>-usage ConeMap</code> : The input is a height map (red channel, white = top). The output stores the height in red and the relaxed cone ratio in green, for <a href="../materials/materials-overview.html#parallax-mapping">parallax mapping</a>. Only supported for 2D textures. Computing the cone ratios takes seconds to minutes, depending on resolution and content.</p>
+</li>
+<li><p><code>-usage ConeMapFast</code> : Same output as <code>ConeMap</code>, but computed with a faster, more conservative test. The cones are narrower, especially for noisy height maps, so the shader needs more steps for the same quality.</p>
+</li>
 </ul>
 <h3 id="image-rescaling">Image Rescaling</h3>
 <ul>
