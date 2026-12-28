@@ -127,7 +127,8 @@
 <p>These things about the <a href="project-export.html">project export</a> matter for a final package:</p>
 <ul>
 <li>The export always writes <code>.bat</code> files for starting the game. For a package that is distributed to players, these are usually not wanted, since the executable can be started directly. To delete them automatically, use a <a href="project-export.html#post-export-script">post-export script</a>.</li>
-<li>The <code>ProjectBinaries.ezExportFilter</code> and <code>ProjectData.ezExportFilter</code> files in your project folder control which files end up in the package. Besides the core engine DLLs, the DLLs of all selected engine plugins are exported, whether the game actually uses them or not, so this is the place to remove the ones that you don't need.</li>
+<li>The <code>ProjectBinaries.ezExportFilter</code> and <code>ProjectData.ezExportFilter</code> files in your project folder control which files end up in the package. Besides the core engine DLLs, the DLLs of all selected engine plugins, and of the plugins that those require, are exported, whether the game actually uses them or not, so this is the place to remove the ones that you don't need.</li>
+<li>By default all assets are exported, including unused ones. To reduce the size of the package, <a href="project-export.html#exporting-only-used-assets">export only the used assets</a>.</li>
 </ul>
 <h2 id="see-also">See Also</h2>
 <ul>

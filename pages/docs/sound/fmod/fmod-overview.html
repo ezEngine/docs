@@ -131,7 +131,14 @@
 <p>Although you can configure profiles for multiple platforms, at the moment only the <strong>Desktop</strong> profile will be used.</p>
 </blockquote>
 <p>The most important thing to configure here is to choose the <strong>Masterbank</strong> file. For what a master sound bank is, please refer to the FMOD documentation. If you haven't created any sound banks yet, you should start by creating an FMOD Studio project and come back when you have exported a master bank.</p>
-<p>The other options are best left at their default values. See the FMOD documentation for details.</p>
+<p>The other options can usually be left at their default values:</p>
+<ul>
+<li><code>Speaker Mode</code>: Must be identical to what is configured in FMOD Studio for this platform.</li>
+<li><code>Virtual Channels</code>: The maximum number of sounds that can play at the same time, including inaudible ones. FMOD stops sounds beyond this limit, so if sounds get cut off or go missing in scenes with many sound sources, increase this value. The default is 256.</li>
+<li><code>Software Channels</code>: The maximum number of sounds that are mixed at the same time. When more sounds are playing, the least important ones become <em>virtual</em>, meaning they keep playing but are not audible. Lower values reduce the CPU cost. The default is 64.</li>
+<li><code>Sampler Rate</code>: The output sample rate. Use 0 for the FMOD default.</li>
+</ul>
+<p>Sounds that are too quiet to be heard become virtual automatically. They don't need to be mixed, but still count towards the <code>Virtual Channels</code> limit.</p>
 <p>Once you have these things set up, you can create your first <a href="fmod-soundbank-asset.html">sound bank asset</a>, through which you get FMOD sound data into the engine.</p>
 <h2 id="sample-data">Sample Data</h2>
 <p>A sample FMOD Studio project is available under <em>Data/Content/Sound</em>, including pre-exported sound banks. These are also used by the sample projects, such as the <a href="../../../samples/testing-chambers.html">Testing Chambers</a>.</p>

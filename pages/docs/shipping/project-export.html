@@ -105,7 +105,7 @@
 <p>In case there were any issues, they are written to the log widget.</p>
 <h3 id="launch-scripts">Launch Scripts</h3>
 <p>If the project has its own game executable, which the <a href="../custom-code/cpp/cpp-project-generation.html">C++ project generation</a> sets up, a single <code>.bat</code> file for launching that executable is created. The executable is also added to the exported binaries automatically, and <a href="../tools/player.html">ezPlayer</a> is not exported in this case.</p>
-<p>Otherwise the export generates one <code>.bat</code> file for every scene in your project. These scripts launch the respective scene with <a href="../tools/player.html">ezPlayer</a>.</p>
+<p>Otherwise the export generates one <code>.bat</code> file for every exported scene. These scripts launch the respective scene with <a href="../tools/player.html">ezPlayer</a>.</p>
 <h2 id="post-export-script">Post-Export Script</h2>
 <p>To run custom logic on the exported files, for example to remove the launch scripts or to create an archive, add a script named <code>PostExport</code> to the <code>Editor</code> folder of your project. Files in that folder aren't exported, so the script doesn't end up in your package.</p>
 <table>
@@ -163,9 +163,31 @@ The second file is used to determine which <em>data files</em> should get includ
 <p><strong>Note:</strong></p>
 <p>For inspiration how to use these path patterns, see the files <code>Data\Base\CommonData.ezExportFilter</code> and <code>Data\Base\CommonBinaries.ezExportFilter</code>.</p>
 </blockquote>
+<h3 id="exporting-only-used-assets">Exporting only Used Assets</h3>
+<p>By default, every <a href="../assets/assets-overview.html">asset</a> that passes the filters is exported, whether the game uses it or not. To export only the assets that are in use, add a file named <code>ProjectRoots.ezExportFilter</code> to your project directory:</p>
+<pre><code>#include &lt;CommonRoots.ezExportFilter&gt;
+
+[INCLUDE]
+
+// additional assets to export
+</code></pre>
+<p>The export then starts with these <em>root</em> assets:</p>
+<ul>
+<li>All scenes that pass the filter in <code>ProjectData.ezExportFilter</code>.</li>
+<li>All assets whose GUID appears as text in an exported file that is not an asset itself, for example in a DLL or a config file.</li>
+<li>All assets that are listed in the <strong>[INCLUDE]</strong> section of <code>ProjectRoots.ezExportFilter</code>. Each line is either a file path pattern, as described above, or the GUID of an asset, such as <code>{ 6ef63095-32fb-4814-b518-a79fa3a1dabf }</code>. The export logs a warning for every line that doesn't match any asset. The <strong>[EXCLUDE]</strong> section has no effect in this file.</li>
+</ul>
+<p>All assets that the root assets depend on, directly or indirectly, are exported as well. This includes assets whose GUID is only mentioned in the code of a script asset, for example an <a href="../custom-code/angelscript/angelscript-overview.html">AngelScript</a> that spawns a prefab. Everything else is skipped. Files that are not assets, such as shaders, are not affected.</p>
+<p>The included file <code>CommonRoots.ezExportFilter</code> lists the assets that the engine itself loads by path, so you should always keep that line.</p>
+<p>If your code loads an asset by its path, or with a GUID that it puts together at runtime, the export can't detect this, and you have to list the asset yourself. The export log mentions every asset that was skipped, including its size. Check there first, if something is missing in the exported game.</p>
+<p>An asset that <code>ProjectData.ezExportFilter</code> excludes is never exported, even if it is in use or listed as a root. If it is in use, the export log mentions it.</p>
+<blockquote>
+<p><strong>Tip:</strong></p>
+<p>Test scenes often reference many assets that the final game doesn't need. Exclude such scenes in <code>ProjectData.ezExportFilter</code>, so that the assets that only they use are skipped as well.</p>
+</blockquote>
 <h2 id="limitations">Limitations</h2>
 <ul>
-<li>Which DLLs are exported is not determined by analyzing what the game actually uses. The core engine DLLs listed in <code>CommonBinaries.ezExportFilter</code> are always included, plus the DLLs of the <a href="../projects/plugin-selection.html">engine plugins</a> that are selected for the project, along with the dependencies their plugin bundles declare. Edit your <code>ProjectBinaries.ezExportFilter</code> to add or remove files.</li>
+<li>Which DLLs are exported is not determined by analyzing what the game actually uses. The core engine DLLs listed in <code>CommonBinaries.ezExportFilter</code> are always included, plus the DLLs of the <a href="../projects/plugin-selection.html">engine plugins</a> that are selected for the project and of all plugins that those require, along with the dependencies their plugin bundles declare. Edit your <code>ProjectBinaries.ezExportFilter</code> to add or remove files.</li>
 <li>The exported package contains no <a href="polishing-your-game.html">shader cache</a>, so shaders are compiled on the machine of every player, during the first launch.</li>
 </ul>
 <h2 id="see-also">See Also</h2>

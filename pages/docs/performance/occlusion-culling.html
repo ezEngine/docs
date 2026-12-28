@@ -91,10 +91,7 @@
 
 <p><em>Occlusion Culling</em> is an optimization to speed up rendering. The general idea is to somehow determine whether an object is <em>occluded</em> by other geometry, and if so, to not render it at all, since it won't contribute to the final image anyway.</p>
 <p>There are different ways that occlusion culling can be implemented. EZ uses a <em>software rasterizer</em> to render <em>occluder geometry</em> to an offscreen buffer. For every object that is then supposed to get rendered by the GPU, it can quickly cross-check with the offscreen buffer, whether the object would be fully occluded, and if so, rendering is skipped.</p>
-<blockquote>
-<p><strong>IMPORTANT!</strong></p>
-<p>Occlusion culling is currently only available on Windows machines with CPUs that support the AVX instruction set. If not available, the occlusion culling optimization step is simply skipped.</p>
-</blockquote>
+<p>Occlusion culling is available on all platforms. It can be switched off with the <a href="../debugging/cvars.html">CVar</a> <code>Spatial.Occlusion.Enable</code>, for example to check whether a rendering problem is caused by it.</p>
 <p>Without occlusion culling, an object that is behind a wall, will be rendered. We can observe this by making a transparent wall:</p>
 <p><img src="media/occlusion-off.jpg" alt="No occlusion culling"></p>
 <p>Now if we turn the (transparent) wall into an <em>occluder</em>, the engine is able to skip rendering of the object. Of course in practice you would not use transparent walls as occluders, for obvious reasons.</p>
@@ -107,7 +104,17 @@
 <h3 id="visualizing-occluder-geometry">Visualizing Occluder Geometry</h3>
 <p>Use the <a href="../debugging/cvars.html">CVar</a> <code>Spatial.Occlusion.VisView</code> to enable a screen overlay that displays the main view's occlusion buffer:</p>
 <p><img src="media/occlusion-view.jpg" alt="Occlusion buffer"></p>
-<p>This allows you to inspect whether occluders are well placed.</p>
+<p>This allows you to inspect whether occluders are well placed. Close occluders are displayed brighter than distant ones. The CVar <code>Spatial.Occlusion.ReadbackFarDistance</code> sets the distance at which they appear black. Areas that are not covered by any occluder are transparent.</p>
+<h3 id="occluder-limits">Occluder Limits</h3>
+<p>Only occluders close to the camera are used. <code>Spatial.Occlusion.FarPlane</code> specifies up to which distance occluders are considered. Of those, the closest ones are rasterized first, until the number in <code>Spatial.Occlusion.MaxOccluders</code> is reached. Occluders that are hidden behind other occluders are skipped and don't count towards this limit.</p>
+<h3 id="statistics">Statistics</h3>
+<p>In development builds, these <a href="../debugging/stats.html">stats</a> are available in <a href="../tools/inspector.html">ezInspector</a>:</p>
+<ul>
+<li><code>Occlusion/RasterizeObjects (ms)</code>: The CPU time spent on rasterizing occluders.</li>
+<li><code>Occlusion/Visible Objects</code>: How many objects passed the occlusion test.</li>
+<li><code>Occlusion/Occluded Objects</code>: How many objects were culled, because they are occluded.</li>
+</ul>
+<p>The values are summed up across all views that are rendered in a frame.</p>
 <h3 id="best-practices">Best Practices</h3>
 <p>You should have few but large occluders. Disable the occluder flag on greybox geometry that is too small to have a significant contribution. Generally try to avoid small occluders as they can create artifacts. The occlusion buffer has a limited resolution and fine details may therefore &quot;occlude&quot; objects, even though they are not actually occluded at full resolution.</p>
 <p>Place <a href="../graphics/occluder-component.html">occluder components</a> inside large objects, such as boulders, cars or furniture. It doesn't matter whether they are static or can move around. Do not add occluder geometry to small or thin objects. If in doubt, don't add occluder geometry.</p>
